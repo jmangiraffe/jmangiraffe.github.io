@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jayden Edwards Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a modern, confident portfolio a recruiter or professor reads closely
+   IDEA a black-and-white design portfolio book: solid black spreads alternating with white pages, an outlined title echo
+   PICTURE the home page's work index: four large cards previewing each piece (real figures from the documents)
+   COLOUR black #0b0b0b and white fields edge to edge, violet #6d28d9 only for links, dashes and the current page
+   TYPE Montserrat 800 for display + Inter for text; Source Serif 4 inside the research proposal
+   LAYOUT laptop: black name band, white 4-up work index, black 3-column About Me; phone: everything stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#0b0b0b,#f2f2f2);--muted:light-dark(#4d4d4d,#b8b8b8);--line:light-dark(#d4d4d4,#333333);--panel:light-dark(#f2f2f2,#1e1e1e);--purple:light-dark(#6d28d9,#b69cff);--black:#0b0b0b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+.dark{--ink:#ffffff;--muted:#bdbdbd;--line:#333333;--panel:#1b1b1b;--purple:#b69cff;background:var(--black);color:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--purple);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,h1:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+h1:focus{outline:none}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:#000;padding:10px 14px;z-index:9}
+.skip:focus{left:16px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.top{border-bottom:1px solid #262626}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px;padding:10px max(5vw,16px)}
+.brand{font:800 19px/1 Montserrat,Inter,sans-serif;color:#fff;text-decoration:none;letter-spacing:-.01em}
+.brand span,.dot{color:var(--purple)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 4px}
+nav a{display:inline-block;padding:11px 12px;min-height:44px;color:#e6e6e6;text-decoration:none;font-weight:600;font-size:15.5px;border-bottom:3px solid transparent}
+nav a:hover{color:#fff;border-bottom-color:#555}
+nav a[aria-current=page]{color:#fff;border-bottom-color:var(--purple)}
+@media(min-width:900px){.top{position:sticky;top:0;z-index:5}}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;line-height:1.1;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+.name{font-size:clamp(50px,10vw,112px);line-height:.95;letter-spacing:-.035em}
+.echo{font:800 clamp(50px,10vw,112px)/1 Montserrat,Inter,sans-serif;letter-spacing:-.035em;color:transparent;-webkit-text-stroke:1.5px #5a5a5a;height:.55em;overflow:hidden;margin:4px 0 0;user-select:none}
+@supports not (-webkit-text-stroke:1px #000){.echo{display:none}}
+h2{font-size:clamp(28px,3.2vw,36px);font-weight:800}
+h3{font-size:20px;font-weight:700}
+p{margin:0 0 1em}
+.lede{font-size:clamp(19px,2vw,22px);line-height:1.45;max-width:40ch;margin-top:22px}
+.muted{color:var(--muted)}
+.contact{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 0;padding:0;list-style:none}
+.contact span{color:var(--muted);margin-right:6px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:32px 56px;align-items:end}
+.hero .note{border-left:2px solid var(--purple);padding-left:24px;max-width:46ch}
+@media(max-width:800px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero .note{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:18px}}
+.secthead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px 24px;margin-bottom:28px}
+.secthead h2::before,.explain::before{content:"";display:block;width:44px;height:6px;background:var(--purple);margin-bottom:16px}
+.works{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+@media(max-width:1000px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.works{grid-template-columns:minmax(0,1fr)}}
+.card{display:flex;flex-direction:column;color:var(--ink);text-decoration:none;border:2px solid var(--ink);background:var(--bg);transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--purple);transform:translateY(-3px)}
+.card .thumb{height:190px;background:var(--panel);display:grid;place-items:center;overflow:hidden;border-bottom:2px solid var(--ink);padding:16px}
+.card:hover .thumb{border-bottom-color:var(--purple)}
+.card .thumb img{max-height:158px;width:auto;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .kind{font-size:14px;color:var(--muted)}
+.card h3{font-size:21px}
+.card p{margin:0;font-size:16px;color:var(--muted)}
+.card .go{margin-top:auto;padding-top:10px;font-weight:700;color:var(--purple)}
+.mini{width:118px;height:152px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.2);padding:12px 11px;display:flex;flex-direction:column;gap:5px}
+.mini b{display:block;height:7px;background:#0b0b0b;width:62%}
+.mini i{display:block;height:3px;background:#bbb}
+.mini i.s{width:70%}.mini i.r{background:#6d28d9;width:34%;height:3px;margin-top:5px}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 40px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}}
+.about h3{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.items strong{display:block}
+.items .when{color:var(--muted);font-size:15px;white-space:nowrap}
+.items p{margin:2px 0 0;font-size:16px}
+.skills dt{font-weight:700;margin-top:12px}
+.skills dt:first-child{margin-top:0}
+.skills dd{margin:2px 0 0}
+.intro-p{max-width:68ch;font-size:18px}
+.pagehead .wrap,.sheetwrap .wrap{max-width:860px}
+.pagehead .kicker{font-size:16px;font-weight:600;color:var(--purple);margin:0 0 12px}
+.explain{background:var(--panel);padding:24px 26px;margin-top:28px}
+.explain h2{font-size:20px;margin-bottom:10px;letter-spacing:-.01em}
+.explain h2::before{display:none}
+.explain p:last-child{margin-bottom:0}
+.paper{background:#ffffff;color:#111111;color-scheme:light;max-width:860px;border:1px solid #cfcfcf;box-shadow:0 2px 14px rgba(0,0,0,.08);padding:clamp(22px,5vw,56px)}
+:root[data-theme=dark] .paper{border-color:#ffffff}
+.paper a{color:#5b21b6}
+.sheetwrap{padding-top:clamp(28px,4vw,48px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid #d6d6d6}
+th{font-weight:700;border-bottom:2px solid #111}
+.num{text-align:right;white-space:nowrap}
+/* resume + letter */
+.cv h2{font-size:clamp(32px,5vw,42px);color:#0b0b0b}
+.cv .dot,.letterhead .dot{color:#6d28d9}
+.cv .line{margin:8px 0 0;color:#333}
+.cv h3{font-size:14.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#0b0b0b;border-bottom:2px solid #0b0b0b;padding-bottom:5px;margin:28px 0 12px}
+.entry{margin-bottom:14px}
+.entry .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.entry .row strong{font-weight:700}
+.entry .date{white-space:nowrap;color:#333}
+.entry .sub{color:#333;margin:0}
+.entry ul{margin:4px 0 0;padding-left:20px}
+.entry li{margin:3px 0}
+.entry li::marker{color:#6d28d9}
+.kv{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px}
+.kv dt{font-weight:700}
+.kv dd{margin:0}
+@media(max-width:600px){.kv{grid-template-columns:minmax(0,1fr);gap:0}.kv dd{margin-bottom:10px}}
+.letterhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;border-bottom:2px solid #0b0b0b;padding-bottom:18px;margin-bottom:28px}
+.letterhead h2{font-size:clamp(30px,4.5vw,38px);color:#0b0b0b}
+.letterhead .role{margin:6px 0 0;color:#5b21b6;font-weight:600}
+.letterhead address{font-style:normal;color:#333;font-size:15.5px;line-height:1.6}
+.letter p{margin-bottom:1.1em}
+.letter address{font-style:normal;margin-bottom:1.6em}
+/* tennis guide keeps its own green design */
+.tg{padding:0;overflow:hidden;font-family:Inter,system-ui,sans-serif}
+.tg .gh{background:#1d4d2c;color:#fff;padding:clamp(24px,5vw,44px) clamp(22px,5vw,48px);border-bottom:5px solid #9ccc65}
+.tg .gh h2{color:#fff;font-size:clamp(28px,5vw,42px)}
+.tg .gh p{margin:10px 0 0;color:#e3f2d5;font-size:18px}
+.tg .in{padding:clamp(22px,5vw,48px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:#fff;margin-bottom:28px}
+.facts div{background:#e8f3e3;text-align:center;padding:12px 8px}
+.facts span{display:block;font-size:13px;color:#2b4a33}
+.facts strong{font-size:19px;color:#1d4d2c}
+.tg h3{color:#1d4d2c;font-size:22px;border-bottom:2px solid #2e7d32;padding-bottom:6px;margin:30px 0 14px}
+.tg h3:first-child{margin-top:0}
+.part{background:#2e7d32;color:#fff;font-weight:800;font-size:16px;letter-spacing:.04em;padding:9px 14px;margin:30px 0 16px}
+.g{color:#2e6b2f;font-style:italic}
+.tg ol.steps{padding-left:28px;margin:0}
+.tg ol.steps>li{margin-bottom:16px}
+.tg ol.steps>li::marker{font-weight:800;color:#1d4d2c}
+.tg ol.steps>li>strong{color:#1d4d2c;font-size:18px}
+.tg ol.sub{list-style:lower-alpha;padding-left:24px;margin:6px 0 0}
+.tg ol.sub li{margin:4px 0}
+.tg ul.need{padding-left:22px}
+.tg ul.need li{margin:5px 0}
+.callout{padding:14px 18px;margin:16px 0 22px}
+.callout.warn{background:#fbe7e3;color:#4a1a10}
+.callout.warn strong{color:#a32a12}
+.callout.tip{background:#e8f3e3;color:#1f3a24}
+.callout.tip strong{color:#1d4d2c}
+figure{margin:20px 0 26px}
+figure img{margin:0 auto}
+figcaption{text-align:center;font-size:14.5px;color:#444;margin-top:8px}
+figcaption b{color:#1d4d2c}
+.tg table th{border-bottom-color:#1d4d2c;color:#1d4d2c}
+.aa{margin-top:28px}
+.aa h2{font-size:24px;margin-bottom:12px;color:#0b0b0b}
+/* proposal */
+.prop{font-family:"Source Serif 4",Georgia,"Times New Roman",serif;font-size:17.5px;line-height:1.75}
+.prop .mla{margin-bottom:18px;line-height:1.6}
+.prop h2{font-family:inherit;text-align:center;font-size:clamp(21px,3vw,25px);font-weight:700;letter-spacing:0;line-height:1.3;margin:6px auto 26px;max-width:36ch;color:#111}
+.prop h3{font-family:inherit;font-size:19px;font-weight:700;letter-spacing:0;margin:30px 0 10px;color:#111}
+.prop p{text-indent:2em}
+.prop p.ni{text-indent:0}
+.prop figure figcaption,.prop .tcap{font-family:Inter,system-ui,sans-serif}
+.prop figcaption{text-align:left;color:#333}
+.tcap{font-size:15px;margin:22px 0 8px;color:#111}
+.tcap i{display:block}
+.prop table{font-family:Inter,system-ui,sans-serif;font-size:14.5px;line-height:1.45}
+.prop table th{border-bottom-color:#111}
+.prop tfoot td{font-weight:700;border-top:2px solid #111;border-bottom:0}
+.refs p{text-indent:-2em;padding-left:2em;overflow-wrap:anywhere}
+.foot{border-top:1px solid #262626}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px;font-size:16px}
+.foot p{margin:0}
+.view{animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.view{animation:none}.card{transition:none}.card:hover{transform:none}}
+@media(max-width:600px){body{font-size:16.5px}table{font-size:13.5px}th,td{padding:7px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid #d6d6d6}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;font-weight:700}.stack td:empty{display:none}.stack tfoot tr{border-bottom:0}.facts strong{font-size:16px}.prop p{text-indent:1.2em}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top dark">
+  <div class="wrap">
+    <a class="brand" href="#about">Jayden Edwards<span>.</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#about" data-to="about">About me</a></li>
+        <li><a href="#resume" data-to="resume">Resume</a></li>
+        <li><a href="#cover-letter" data-to="cover-letter">Cover letter</a></li>
+        <li><a href="#instructions" data-to="instructions">Instructions</a></li>
+        <li><a href="#proposal" data-to="proposal">Proposal</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ============ HOME / ABOUT ME ============ -->
+<section class="view" data-view="about" data-title="">
+  <div class="band hero dark">
+    <div class="wrap">
+      <div>
+        <h1 class="name" tabindex="-1">Jayden Edwards<span class="dot">.</span></h1>
+        <p class="echo" aria-hidden="true">Portfolio</p>
+        <p class="lede">Computer Science student at the University of Central Florida, focused on cybersecurity and machine learning.</p>
+        <ul class="contact">
+          <li><span>Based in</span>Orlando, FL</li>
+          <li><span>Email</span><a href="mailto:emailjayden@gmail.com">emailjayden@gmail.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/jayden-edwards-727a4b402">jayden-edwards-727a4b402</a></li>
+        </ul>
+      </div>
+      <div class="note">
+        <p>This portfolio collects my professional writing from ENC 3241: a tailored resume and cover letter, a set of beginner instructions, and an undergraduate research proposal.</p>
+        <p class="muted" style="margin:0">Each piece has its own page. Use the menu at the top or the cards below.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="secthead"><h2>Writing in this portfolio</h2><p class="muted" style="margin:0">ENC 3241, Fall 2026</p></div>
+      <div class="works">
+        <a class="card" href="#resume">
+          <div class="thumb" aria-hidden="true"><div class="mini"><b></b><i class="s"></i><i class="r"></i><i></i><i></i><i class="s"></i><i class="r"></i><i></i><i></i><i></i><i class="s"></i><i class="r"></i><i></i><i class="s"></i></div></div>
+          <div class="body"><span class="kind">Professional materials</span><h3>Resume</h3><p>Education, technical skills, projects, research, and work experience.</p><span class="go">Read the resume →</span></div>
+        </a>
+        <a class="card" href="#cover-letter">
+          <div class="thumb" aria-hidden="true"><div class="mini"><b></b><i class="s"></i><i class="r"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i></div></div>
+          <div class="body"><span class="kind">Professional materials</span><h3>Cover letter</h3><p>A letter for Adobe's 2027 Software Engineer Intern position.</p><span class="go">Read the letter →</span></div>
+        </a>
+        <a class="card" href="#instructions">
+          <div class="thumb"><img src="img/tennis-court.jpg" alt="" width="546" height="184"></div>
+          <div class="body"><span class="kind">Writing sample</span><h3>Instructions</h3><p>How to Play a Singles Tennis Match: a step-by-step guide for first-time players.</p><span class="go">Read the guide →</span></div>
+        </a>
+        <a class="card" href="#proposal">
+          <div class="thumb"><img src="img/proposal-framework.jpg" alt="" width="1578" height="823"></div>
+          <div class="body"><span class="kind">Writing sample</span><h3>Research proposal</h3><p>Printing Safer Water: a low-cost, 3D-printed filter for heavy metal removal.</p><span class="go">Read the proposal →</span></div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap">
+      <div class="secthead"><h2>About me</h2></div>
+      <p class="intro-p">I'm a Computer Science major at UCF, graduating in May 2028. I like using code to solve real problems, from building an AI chatbot that explains the federal budget to co-founding a nonprofit that brings clean water filters to families abroad.</p>
+      <p class="intro-p">Jobs as a tutor and a restaurant server taught me time management, clear communication, and staying professional under pressure. Balancing varsity tennis with a full college course load taught me the same.</p>
+      <div class="about" style="margin-top:28px">
+        <div>
+          <h3>Education</h3>
+          <ul class="items">
+            <li><strong>University of Central Florida</strong>B.S. in Computer Science<br>Intended focus: cybersecurity and machine learning<br><span class="when">Orlando, FL · Expected May 2028</span></li>
+            <li><strong>FAU High School, Florida Atlantic University</strong>Dual enrollment with a STEM focus; completed 80+ college credits<br><span class="when">Boca Raton, FL · May 2026</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Experience</h3>
+          <ul class="items">
+            <li><strong>Co-founder, Hydraright</strong><span class="when">Jul 2025 – present</span><p>Clean-water nonprofit that has delivered 3D-printed filters to 15+ families in Argentina and Trinidad and Tobago.</p></li>
+            <li><strong>Fellow, Betterminds Lab Fellowship (AI and Finance)</strong><span class="when">Jun 2026 – Aug 2026</span><p>Built a live website and chatbot that make the national debt and federal budget easy to understand.</p></li>
+            <li><strong>Participant, NYU I-SITE Program (ML and Robotics)</strong><span class="when">Jul 2025 – Aug 2025</span><p>Trained computer vision models on robotic systems and built an LLM project for FX trend analysis.</p></li>
+            <li><strong>Server, Red Ginger</strong><span class="when">Feb 2026 – Aug 2026</span><p>Worked as a server and busser in a fast-paced restaurant team.</p></li>
+            <li><strong>Instructor, Kumon</strong><span class="when">Oct 2022 – Jan 2026</span><p>Tutored K–12 students in math and reading.</p></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Skills and accomplishments</h3>
+          <dl class="skills">
+            <dt>Programming</dt><dd>Python, Java, C, R, HTML/CSS</dd>
+            <dt>AI and machine learning</dt><dd>Computer vision, LLMs, chatbots, model training</dd>
+            <dt>Tools</dt><dd>AWS, JIRA, monday.com, Autodesk Fusion, 3D printing, Microsoft Office</dd>
+            <dt>Certifications</dt><dd>Microsoft Technology Associate in HTML/CSS and Java; Deep Learning (in progress)</dd>
+            <dt>Athletics and service</dt><dd>Three District Championship titles in varsity tennis; volunteer ballperson at the Miami Open</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<section class="view" data-view="resume" data-title="Resume">
+  <div class="band pagehead dark"><div class="wrap">
+    <p class="kicker">Professional materials</p>
+    <h1 tabindex="-1">Resume</h1>
+    <div class="explain">
+      <p>I wrote this resume for Project 2 of ENC 3241 and tailored it to Adobe's 2027 Software Engineer Intern posting. It leads with education and technical skills, then shows projects, research, and work experience that match the posting's key words.</p>
+    </div>
+  </div></div>
+  <div class="band sheetwrap"><div class="wrap">
+    <article class="paper cv" aria-label="Resume">
+      <h2>Jayden Edwards<span class="dot">.</span></h2>
+      <p class="line">Orlando, FL · <a href="mailto:emailjayden@gmail.com">emailjayden@gmail.com</a> · <a href="https://www.linkedin.com/in/jayden-edwards-727a4b402">linkedin.com/in/jayden-edwards-727a4b402</a></p>
+
+      <h3>Education</h3>
+      <div class="entry"><div class="row"><strong>University of Central Florida | Orlando, FL</strong><span class="date">Expected May 2028</span></div><p class="sub">B.S. in Computer Science · Intended focus: Cybersecurity and Machine Learning</p></div>
+      <div class="entry"><div class="row"><strong>FAU High School, Florida Atlantic University | Boca Raton, FL</strong><span class="date">May 2026</span></div><p class="sub">Dual Enrollment, STEM focus · Completed 80+ college credits</p></div>
+
+      <h3>Technical skills</h3>
+      <dl class="kv">
+        <dt>Programming Languages</dt><dd>Python, Java, C, R, HTML/CSS</dd>
+        <dt>AI &amp; Machine Learning</dt><dd>Computer vision, LLMs, chatbots, model training, Google Teachable Machine</dd>
+        <dt>Tools &amp; Platforms</dt><dd>AWS, JIRA, monday.com, Excel, Microsoft Office</dd>
+        <dt>Certifications</dt><dd>Microsoft Technology Associate (MTA) in HTML/CSS and Java; Deep Learning (in progress)</dd>
+      </dl>
+
+      <h3>Projects &amp; research</h3>
+      <div class="entry"><div class="row"><strong>Betterminds Lab Fellowship Program | Fellow, Artificial Intelligence and Finance</strong><span class="date">Jun 2026 – Aug 2026</span></div>
+        <ul><li>Built a live, interactive website that makes the national debt and federal budget accessible to general audiences</li><li>Integrated a chatbot that answers natural-language queries about dashboard metrics</li></ul></div>
+      <div class="entry"><div class="row"><strong>New York University, I-SITE Program | Participant, Machine Learning and Robotics</strong><span class="date">Jul 2025 – Aug 2025</span></div>
+        <ul><li>Engineered and trained computer vision models using robotic systems</li><li>Created an LLM as a final project to analyze FX candlestick patterns and predict bullish vs. bearish trends</li></ul></div>
+      <div class="entry"><div class="row"><strong>STEM Research Program | Research Assistant</strong><span class="date">Oct 2024 – 2025</span></div>
+        <ul><li>Researched methods to reduce marine microplastic pollution and investigated sustainable material alternatives</li></ul></div>
+      <div class="entry"><div class="row"><strong>Science Fair | Participant</strong><span class="date">Oct 2022 – 2023</span></div>
+        <ul><li>Evaluated bias in AI audio classification by training a Google Teachable Machine model on diverse sound samples</li></ul></div>
+
+      <h3>Experience</h3>
+      <div class="entry"><div class="row"><strong>Hydraright | Co-founder | Argentina / Trinidad &amp; Tobago</strong><span class="date">Jul 2025 – Present</span></div>
+        <ul><li>Co-founded an international non-profit focused on clean water access</li><li>Developed water purifiers to improve drinking water accessibility across international communities</li></ul></div>
+      <div class="entry"><div class="row"><strong>Red Ginger | Server | Coral Springs, FL</strong><span class="date">Feb 2026 – Aug 2026</span></div>
+        <ul><li>Delivered attentive service as a dual server and busser, working with restaurant staff to maintain a positive dining experience and presentation standards</li></ul></div>
+      <div class="entry"><div class="row"><strong>Kumon | Instructor | Coral Springs, FL</strong><span class="date">Oct 2022 – Jan 2026</span></div>
+        <ul><li>Tutored K–12 students in math and reading, reinforcing core concepts to improve academic performance</li></ul></div>
+
+      <h3>Leadership &amp; activities</h3>
+      <div class="entry"><div class="row"><strong>FAU High Varsity Tennis | Varsity Athlete</strong><span class="date">Oct 2022 – 2026</span></div>
+        <ul><li>Balanced a full dual-enrollment course load with varsity singles and doubles competition, earning three District Championship titles as 3rd seed</li></ul></div>
+      <div class="entry" style="margin-bottom:0"><div class="row"><strong>Miami Open | Ballperson (Volunteer)</strong><span class="date">Feb 2024 – 2026</span></div>
+        <ul><li>Supported professional tournament operations by managing tennis balls during live match play</li></ul></div>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ COVER LETTER ============ -->
+<section class="view" data-view="cover-letter" data-title="Cover Letter">
+  <div class="band pagehead dark"><div class="wrap">
+    <p class="kicker">Professional materials</p>
+    <h1 tabindex="-1">Cover letter</h1>
+    <div class="explain">
+      <p>This cover letter, also from Project 2, goes with the resume and responds to Adobe's 2027 Software Engineer Intern posting. It connects my AI projects, nonprofit work, and tutoring to the skills and qualities the posting asks for.</p>
+    </div>
+  </div></div>
+  <div class="band sheetwrap"><div class="wrap">
+    <article class="paper letter" aria-label="Cover letter">
+      <div class="letterhead">
+        <div><h2>Jayden Edwards<span class="dot">.</span></h2><p class="role">Computer Science Student</p></div>
+        <address>Orlando, FL<br><a href="mailto:emailjayden@gmail.com">emailjayden@gmail.com</a><br><a href="https://www.linkedin.com/in/jayden-edwards-727a4b402">linkedin.com/in/jayden-edwards-727a4b402</a></address>
+      </div>
+      <address>Hiring Manager<br>Adobe<br>345 Park Avenue<br>San Jose, CA 95110-2704</address>
+      <p>Dear Hiring Manager,</p>
+      <p>Adobe's mission to empower everyone to create is why I am applying for the 2027 Software Engineer Intern position in San Jose. I am a Computer Science student at the University of Central Florida graduating in May 2028, and my recent projects have applied AI to real problems, from making federal budget data accessible to general audiences to analyzing foreign exchange trends. I would bring that hands-on experience, and a focus on the end user, to your engineering team.</p>
+      <p>My project experience matches the engineering foundation your posting describes. As a Fellow in the Betterminds Lab Fellowship Program, I built a live, interactive website that makes the national debt and federal budget accessible to general audiences, and I integrated a chatbot that answers natural-language queries about dashboard metrics. At New York University's I-SITE Program, I engineered and trained computer vision models using robotic systems and created an LLM that analyzes FX candlestick patterns to predict bullish and bearish trends. I work in Python and Java, two of the languages your posting lists, and I hold a Microsoft Technology Associate certification in Java.</p>
+      <p>Beyond my technical projects, I have shown initiative and the ability to explain ideas clearly. In July 2025, I co-founded Hydraright, an international non-profit focused on clean water access, where I developed water purifiers to improve drinking water accessibility for international communities. As a Kumon instructor from October 2022 to January 2026, I tutored K–12 students in math and reading, reinforcing core concepts to improve academic performance. I also balanced a full dual-enrollment course load with varsity tennis and earned three District Championship titles, showing the time management I would bring to this internship.</p>
+      <p>I want to work at Adobe because your interns contribute to real products in an AI-enabled development environment and learn to check AI-assisted work for correctness and quality. I care about using AI responsibly: for my Science Fair project, I evaluated bias in AI audio classification by training a Google Teachable Machine model on diverse sound samples. I would welcome the opportunity to discuss my qualifications in an interview. You can reach me at emailjayden@gmail.com, and thank you for your time and consideration.</p>
+      <p style="margin-bottom:.3em">Sincerely,</p>
+      <p style="margin:0;font-weight:700">Jayden Edwards</p>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ INSTRUCTIONS ============ -->
+<section class="view" data-view="instructions" data-title="Instructions">
+  <div class="band pagehead dark"><div class="wrap">
+    <p class="kicker">Writing sample</p>
+    <h1 tabindex="-1">Instructions: How to Play a Singles Tennis Match</h1>
+    <div class="explain">
+      <h2>About this assignment</h2>
+      <p>For Project 1, I wrote a set of instructions that teaches a beginner to complete a real task from start to finish. My guide walks two first-time players through a casual singles tennis match, from finding a public court to keeping score and shaking hands at the net. I designed it for adult beginners in Florida reading on a phone at the court, so it uses short verb-first steps, labeled figures, a glossary, and a troubleshooting table.</p>
+    </div>
+  </div></div>
+  <div class="band sheetwrap"><div class="wrap">
+    <article class="paper tg" aria-label="Instructions document">
+      <div class="gh"><h2>How to Play a Singles Tennis Match</h2><p>A step-by-step guide for first-time players</p></div>
+      <div class="in">
+        <div class="facts"><div><span>Players</span><strong>2</strong></div><div><span>Time</span><strong>1–2 hours</strong></div><div><span>Level</span><strong>Beginner</strong></div></div>
+
+        <h3>Introduction</h3>
+        <p>Tennis is a lifetime sport that you and your friend can start with a public court, two racquets, and a can of balls. In a singles match, your goal is to hit the tennis ball back and forth over the net, trying to land it where your opponent cannot return it.</p>
+        <p>This guide walks you through a casual singles match, from the first serve to the final point. Words in <span class="g">green italics</span> appear in the Glossary.</p>
+
+        <h3>What You Need</h3>
+        <ul class="need">
+          <li><strong>Racquet:</strong> Bring one adult-size racquet (26 inches or longer) per player.</li>
+          <li><strong>Balls:</strong> Purchase one to two cans of yellow balls.</li>
+          <li><strong>Shoes:</strong> Wear comfortable tennis shoes.</li>
+          <li><strong>Water and sun protection:</strong> Pack water, sunscreen, and a hat.</li>
+          <li><strong>Coin:</strong> Use it to decide who serves first.</li>
+        </ul>
+        <figure><img src="img/tennis-gear.jpg" width="594" height="179" alt="Illustration of a tennis racquet, a can of balls, tennis shoes, a water bottle, a hat, sunscreen, and a coin on a green court."><figcaption><b>Figure 1.</b> <i>Gear for a singles match.</i></figcaption></figure>
+
+        <h3>Step-by-Step Instructions</h3>
+        <div class="callout warn"><strong>CAUTION.</strong> Florida heat can cause heat illness. Drink water between games and stop if you feel dizzy. Skip wet courts; they are slippery.</div>
+
+        <div class="part">PART 1: GET READY</div>
+        <ol class="steps">
+          <li><strong>Find a court.</strong><ol class="sub"><li>Search the USTA Florida “Places to Play” directory for a public court.</li></ol></li>
+          <li><strong>Warm up.</strong><ol class="sub"><li>Stretch your legs, shoulders, and arms for five minutes.</li><li>Hit the ball gently back and forth with your partner for five minutes.</li></ol></li>
+          <li><strong>Learn the court lines.</strong><ol class="sub"><li>Find the <span class="g">baseline</span> at each end of the court.</li><li>Find the <span class="g">service boxes</span> between the net and the service line.</li><li>Play inside the singles sidelines; the outer lanes are for doubles.</li></ol></li>
+        </ol>
+        <figure><img src="img/tennis-court.jpg" width="546" height="184" alt="Diagram of a singles tennis court labeling the net, singles sideline, baseline, doubles lanes, service line, center service line, and service boxes."><figcaption><b>Figure 2.</b> <i>Singles court lines and service boxes.</i></figcaption></figure>
+
+        <div class="part">PART 2: START THE MATCH</div>
+        <ol class="steps" start="4">
+          <li><strong>Set up the match.</strong><ol class="sub"><li>After the coin flip, the winner chooses to serve or receive first.</li><li>Agree to play one set or the best of three.</li></ol></li>
+          <li><strong>Serve the ball.</strong><ol class="sub"><li>Stand right of the center mark with both feet behind the baseline.</li><li>Toss the ball up and hit it diagonally into the opposite service box.</li><li>Take a second serve after a <span class="g">fault</span>.</li><li>Replay the serve after a <span class="g">let</span>, when the ball clips the net but lands in the box.</li><li>Give your opponent the point after two faults, a <span class="g">double fault</span>.</li></ol></li>
+        </ol>
+        <figure><img src="img/tennis-serve.jpg" width="449" height="185" alt="Court diagram with an arrow from the server behind the baseline to the diagonally opposite target service box."><figcaption><b>Figure 3.</b> <i>Serve path from baseline to service box.</i></figcaption></figure>
+        <ol class="steps" start="6">
+          <li><strong>Return the serve.</strong><ol class="sub"><li>Stand behind your baseline with your knees bent.</li><li>Let the serve bounce once, then hit it back over the net.</li><li>Hit a <span class="g">forehand</span> on your racquet-hand side and a <span class="g">backhand</span> on the other side.</li></ol></li>
+        </ol>
+        <figure><img src="img/tennis-strokes.jpg" width="627" height="193" alt="Two panels showing a player swinging a forehand on the racquet-hand side and a backhand across the body."><figcaption><b>Figure 4.</b> <i>A forehand (left) and a backhand (right).</i></figcaption></figure>
+
+        <div class="part">PART 3: PLAY THE POINT</div>
+        <ol class="steps" start="7">
+          <li><strong>Rally until someone misses.</strong><ol class="sub"><li>Hit each ball over the net after one bounce at most.</li><li>Hit each ball once and wait until it crosses the net.</li><li>Avoid touching the net or crossing to your opponent's side.</li><li>Count any ball that touches a line as good.</li><li>Win the point if your opponent hits the ball into the net, out of bounds, or lets it bounce twice.</li></ol></li>
+          <li><strong>Keep score.</strong><ol class="sub"><li>Say the score aloud before every point. Make sure to say the server's score first.</li><li>Count your first three points as 15, 30, and 40, and call zero “<span class="g">love</span>.”</li><li>Win a game by getting four points and leading by two.</li><li>Call “<span class="g">deuce</span>” at 40–40, then win two points in a row, the first giving you <span class="g">advantage</span>.</li></ol></li>
+        </ol>
+        <figure><img src="img/tennis-scoring.jpg" width="1018" height="278" alt="Flowchart of tennis scoring: Love, 15, 30, 40, then game; if the score reaches 40–40 it goes to deuce, then advantage, and the advantage player wins the next point for the game or returns to deuce."><figcaption><b>Figure 5.</b> <i>Scoring path from love to game.</i></figcaption></figure>
+
+        <div class="part">PART 4: FINISH THE MATCH</div>
+        <ol class="steps" start="9">
+          <li><strong>Switch serves and sides.</strong><ol class="sub"><li>Serve the first point of each game from the right side, then alternate sides.</li><li>Let your opponent serve the next game, and trade serves every game.</li><li>Switch sides of the court after every odd-numbered game.</li></ol></li>
+        </ol>
+        <div class="callout tip"><strong>TIP.</strong> Lost track of the score? Serve from the right after an even number of points, and from the left after an odd number.</div>
+        <ol class="steps" start="10">
+          <li><strong>Win the set.</strong><ol class="sub"><li>Repeat steps 5–9 until one player wins six games with a two-game lead.</li><li>Play a <span class="g">tiebreak</span> at six games each: first to seven points, winning by two.</li></ol></li>
+          <li><strong>Finish the match.</strong><ol class="sub"><li>Meet at the net and shake hands.</li><li>Collect your balls and gear.</li></ol></li>
+        </ol>
+
+        <h3>Conclusion: Troubleshooting and Next Steps</h3>
+        <p>You can now start, score, and finish a singles match. Use this table when a problem comes up.</p>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>If this happens</th><th>Try this</th></tr></thead>
+          <tbody>
+            <tr><td>Your serves hit the net.</td><td>Toss the ball higher and hit it at the top of your reach.</td></tr>
+            <tr><td>Your shots land out.</td><td>Swing more slowly and aim for the middle of the court.</td></tr>
+            <tr><td>You lose track of the score.</td><td>Say the score aloud before every serve and check the Tip in Step 9.</td></tr>
+            <tr><td>You disagree with a line call.</td><td>Call a ball “out” only if you clearly saw it land out.</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:16px"><strong>Next steps:</strong> Join a USTA Florida Love to Learn program for adult beginners, watch the USTA Florida stroke videos, or sign up for a lesson. When you feel confident, join a league.</p>
+
+        <h3>Glossary</h3>
+        <div class="scroll"><table class="stack">
+          <thead><tr><th>Term</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Advantage</strong></td><td>The first point won after deuce.</td></tr>
+            <tr><td><strong>Backhand</strong></td><td>A swing with your lower palm facing your body, often hit with two hands.</td></tr>
+            <tr><td><strong>Baseline</strong></td><td>The back line at each end of the court.</td></tr>
+            <tr><td><strong>Deuce</strong></td><td>A game tied at 40–40.</td></tr>
+            <tr><td><strong>Double fault</strong></td><td>Two missed serves in a row; the opponent wins the point.</td></tr>
+            <tr><td><strong>Fault</strong></td><td>A serve that misses the correct box.</td></tr>
+            <tr><td><strong>Forehand</strong></td><td>A swing across your body, palm facing the ball.</td></tr>
+            <tr><td><strong>Let</strong></td><td>A serve that clips the net and still lands in the correct box.</td></tr>
+            <tr><td><strong>Love</strong></td><td>A score of zero.</td></tr>
+            <tr><td><strong>Rally</strong></td><td>A series of shots exchanged in one point.</td></tr>
+            <tr><td><strong>Service box</strong></td><td>The area where your serve must land.</td></tr>
+            <tr><td><strong>Tiebreak</strong></td><td>A first-to-seven game played at six games each.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h3>Appendix: Sources</h3>
+        <p>USTA Florida. “How to Get Started Playing Tennis.” ustaflorida.com/getting-started</p>
+        <p style="margin:0">TennisPredict. “Tennis Rules: How To Play Tennis (A Beginner's Guide).” tennispredict.com/tennis-rules</p>
+      </div>
+    </article>
+
+    <article class="paper aa" aria-label="Audience analysis">
+      <h2>Audience Analysis</h2>
+      <p class="muted" style="color:#444">Accompanies “How to Play a Singles Tennis Match”</p>
+      <p>The main audience for these instructions is adult beginners, roughly between 18 to 35 years old, who live in Florida and have never played tennis. They should be college students or adults looking for an affordable, social way to stay active, and are willing to play with a friend or classmate who is just as new to the sport. They are comfortable reading short instructions on a phone or on paper, but they have little experience with racquet sports, so I wrote for a general reader with no athletic background.</p>
+      <p>I expect readers to have a basic idea of tennis, which is hitting a ball over a net with a racquet, and that they have seen at least one match on television. I do not expect them to know court terms, serving rules, or the scoring of love, 15, 30, and 40. For that reason, this guide explains each rule in a numbered step, highlights new vocabulary in green italics, defines it in a glossary, and uses images to show the court, the serve, and the scoring. It also lists the items a reader needs so they do not have to guess about equipment.</p>
+      <p style="margin:0">Readers will be able to use these instructions outdoors on a public court in Florida. They can read pieces of the instructions related to what they need help with when playing tennis. Nearby players, questions that a partner may have, and fatigue will compete for their attention, and they may not want to scroll or flip through many pages. To accommodate these conditions, I used large type, high-contrast green and white colors, short steps that begin with a verb, and plenty of white space so readers can find their place quickly. I also added a caution box warning readers about heat and wet courts, a tip for tracking the score, and a troubleshooting table so readers can fix problems without rereading the guide.</p>
+    </article>
+  </div></div>
+</section>
+
+<!-- ============ PROPOSAL ============ -->
+<section class="view" data-view="proposal" data-title="Research Proposal">
+  <div class="band pagehead dark"><div class="wrap">
+    <p class="kicker">Writing sample</p>
+    <h1 tabindex="-1">Research proposal: Printing Safer Water</h1>
+    <div class="explain">
+      <h2>About this assignment</h2>
+      <p>For Project 4, I wrote a complete undergraduate research proposal with an objective, background, methods, a semester timeline, and an itemized budget under a $1,500 limit. My project tests whether a low-cost, 3D-printed filter using activated carbon and granular ferric hydroxide can bring heavy metals in Central Florida surface water below EPA drinking water limits. It builds on Hydraright, the clean-water nonprofit I co-founded, which has already delivered filters to more than 15 families.</p>
+    </div>
+  </div></div>
+  <div class="band sheetwrap"><div class="wrap">
+    <article class="paper prop" aria-label="Research proposal">
+      <div class="mla">Jayden Edwards<br>Professor Roney<br>ENC 3241.26<br>15 November 2026</div>
+      <h2>Printing Safer Water: A Low-Cost, 3D-Printed Two-Stage Filter for Heavy Metal Removal Using Granular Ferric Hydroxide and Activated Carbon</h2>
+
+      <h3>Project Title and Faculty Mentor</h3>
+      <p class="ni"><strong>Project Title:</strong> Printing Safer Water: A Low-Cost, 3D-Printed Two-Stage Filter for Heavy Metal Removal Using Granular Ferric Hydroxide and Activated Carbon</p>
+      <p class="ni"><strong>Faculty Mentor:</strong> Dr. Woo Hyoung Lee, P.E., Department of Civil, Environmental, and Construction Engineering, University of Central Florida (STEM)</p>
+
+      <h3>Project Objective or Aim</h3>
+      <p>This project asks one central question: Can a low-cost, 3D-printed, two-stage filter that uses activated carbon and granular ferric hydroxide (GFH) lower heavy metals in contaminated freshwater to below U.S. drinking water limits, so that boiling alone is enough to make the water safe to drink? Three supporting questions follow from it. First, which ratio of activated carbon to GFH removes the most arsenic, lead, cadmium, and mercury? Second, how does the type of source water (lake, pond, or wetland) affect performance? Third, can an effective filter still be produced for about $5.50 per unit? To answer these questions, I will redesign my existing Hydraright filter in Autodesk Fusion, print three prototype versions, and test them on both field samples from Central Florida and laboratory-prepared samples with known metal concentrations.</p>
+
+      <h3>Project Background and Significance</h3>
+      <p>According to the WHO/UNICEF Joint Monitoring Programme, 2.1 billion people, or one in four people worldwide, still lack safely managed drinking water, and 106 million drink directly from untreated surface sources (World Health Organization and UNICEF). Water scarcity already affects about 40% of the world's population and is linked to roughly 1,000 child deaths each day from diseases tied to poor sanitation and water quality (Biswas et al.). Jones et al. show that the problem grows once water quality is considered, because polluted water is not usable. In many communities that rely on rivers, wells, or rainwater, the main household safeguard is boiling. Boiling kills bacteria, viruses, and parasites, but it does not remove dissolved metals such as arsenic, lead, cadmium, and mercury. Because some water evaporates, boiling can even concentrate them. A family that boils contaminated water may believe it is safe when it is not.</p>
+      <p>Filters that remove metals often cost more than families in low-income regions can afford, and membrane systems require maintenance and replacement parts (Razali et al.; Francis et al.). My nonprofit, Hydraright, has already delivered 3D-printed filters to more than 15 families in Argentina and Trinidad and Tobago. This project will test that design scientifically so it can be improved and expanded responsibly. If a simple, printable filter removes metals while boiling handles microbes, communities gain an affordable two-step method built from materials they can access.</p>
+      <p>Two frameworks guide this research. The theoretical framework is adsorption theory, which explains how contaminants dissolved in water bind to the surface of a solid material. Activated carbon adsorbs organic compounds and improves clarity and taste, while GFH, an iron-based adsorbent, binds metals and other ions. Studies show that GFH's capacity depends on pH and on competing ions in the water (Kumar et al.; Tang et al.). This theory supports the multiple-barrier principle used in drinking water treatment: several simple stages are safer than relying on one. The conceptual framework, shown in Figure 1, turns these ideas into measurable variables for this study. The independent variables are the filter's media ratio and the type of source water. The dependent variables are the percentage of each metal removed, the turbidity and flow rate of filtered water, and the cost per filter. Success means filtered water meets the U.S. Environmental Protection Agency's limit for each metal before it is boiled.</p>
+      <figure><img src="img/proposal-framework.jpg" width="1578" height="823" loading="lazy" alt="Conceptual framework diagram. Independent variables (media ratio: carbon-heavy, balanced, GFH-heavy; source water: lake, pond, wetland, lab-prepared) lead to the treatment process (3D-printed housing; stage 1: cotton plus activated carbon; stage 2: granular ferric hydroxide), then to dependent variables (percent removal of arsenic, lead, cadmium, mercury; turbidity and flow rate; cost per filter), then to the intended outcome (metals below EPA limits; boiling removes microbes; safe drinking water). Beneath: theoretical framework of adsorption theory plus the multiple-barrier principle."><figcaption>Fig. 1. Conceptual framework connecting the study's variables to its intended outcome, grounded in adsorption theory and the multiple-barrier principle.</figcaption></figure>
+
+      <h3>Research Methods</h3>
+      <p>This project will take place during the Spring 2027 semester (January 11 to May 4, 2027) in five stages, summarized in Table 1.</p>
+      <p class="tcap ni">Table 1<i>Spring 2027 Project Timeline</i></p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Phase</th><th>Dates (2027)</th><th>Activities</th></tr></thead>
+        <tbody>
+          <tr><td>Weeks 1–3</td><td>Jan. 11 – Jan. 29</td><td>Review literature, finalize media design, order materials</td></tr>
+          <tr><td>Weeks 3–6</td><td>Jan. 25 – Feb. 19</td><td>Redesign housing in Fusion, print three prototypes, test for leaks and flow rate</td></tr>
+          <tr><td>Weeks 6–9</td><td>Feb. 22 – Mar. 12</td><td>Collect field samples, prepare known-concentration lab samples, record baseline data</td></tr>
+          <tr><td>Spring Break</td><td>Mar. 15 – Mar. 21</td><td>No scheduled research activities</td></tr>
+          <tr><td>Weeks 10–12</td><td>Mar. 22 – Apr. 9</td><td>Run filtration trials in triplicate, screen samples, send 12 samples for certified analysis</td></tr>
+          <tr><td>Weeks 13–16</td><td>Apr. 12 – May 4</td><td>Analyze data in Python, select best design, calculate cost per filter, prepare poster and report</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:22px"><strong>Step 1: Materials Review and Purchasing (Weeks 1–3).</strong> I will review the literature on adsorbent media and confirm suppliers for GFH, activated carbon, and PLA filament. This step is necessary because GFH is difficult to acquire, and ordering early prevents delays later in the semester.</p>
+      <p><strong>Step 2: Design and Prototyping (Weeks 3–6).</strong> Using Autodesk Fusion, I will revise my existing filter housing and print three prototypes that differ only in media ratio: carbon-heavy, balanced, and GFH-heavy. Each will be tested with tap water for leaks and flow rate. Keeping every other variable the same ensures that differences in results come from the media ratio.</p>
+      <p><strong>Step 3: Sample Collection (Weeks 6–9).</strong> I will collect water from three publicly accessible freshwater sources in Central Florida that do not require a sampling permit: a lake, a stormwater pond, and a wetland. I will record pH, turbidity, and total dissolved solids on site. Because natural samples may contain metals below detectable levels, I will also prepare laboratory samples with known concentrations of arsenic, lead, cadmium, and mercury under Dr. Lee's supervision, following his lab's safety procedures. Using both types tests the filter under real and worst-case conditions.</p>
+      <p><strong>Step 4: Filtration Trials and Laboratory Analysis (Weeks 10–12).</strong> Each sample will pass through each prototype in triplicate. All before-and-after samples will be screened with field test kits, and 12 key samples will be sent to a certified laboratory for heavy metal analysis. Replicates make the results more reliable, and certified testing measures the very low concentrations that matter for safety.</p>
+      <p><strong>Step 5: Data Analysis and Reporting (Weeks 13–16).</strong> Using Python scripts I will write, I will calculate the percentage of each metal removed, compare results to EPA limits, and graph performance across prototypes and water sources. I will then select the best design, calculate its cost per unit, and prepare my poster and written report.</p>
+
+      <h3>Expected Outcome</h3>
+      <p>This project will produce four deliverables. First, I will present a research poster at the UCF Showcase of Undergraduate Research Excellence and, if possible, at the Florida Undergraduate Research Conference. Second, I will write a research article describing the filter design, testing methods, and results, and submit it to an undergraduate research journal such as <i>The Pegasus Review</i>. Third, I will publish the improved Fusion design files and test data as an open-source package on Hydraright's website so that other students, engineers, and nonprofits can print, test, and improve the filter. Fourth, I will create a short, plain-language guide in English and Spanish that explains how to assemble the filter, when to replace the media, and why water must still be boiled after filtering. Hydraright will share this guide with the families it serves in Argentina and Trinidad and Tobago and with its partner organizations.</p>
+      <p>For the field, this project will provide measured data on how well a low-cost, 3D-printed filter combining activated carbon and GFH removes arsenic, lead, cadmium, and mercury from real surface water. Much of the research on GFH focuses on controlled laboratory conditions and large treatment systems (Kumar et al.; Tang et al.), while reviews of drinking water purification highlight the need for practical, affordable treatment options (Hemmat Esfe et al.; Razali et al.). This study will help show whether these materials work at the household scale and at what cost. It will also identify any contaminants the filter fails to remove, which matters just as much for public safety. From a computer science perspective, the project shows how computer-aided design, 3D printing, and data analysis code can speed up the testing and improvement of physical prototypes.</p>
+      <p>For the UCF community, this project connects computer science with environmental engineering and demonstrates how students from different majors can work together on real-world problems. Because Florida depends on its lakes, wetlands, and aquifers, the local water quality data collected here will also interest UCF students and Central Florida residents. The open-source files will give UCF student organizations and classes a ready-made project for hands-on learning about water treatment and engineering design. Finally, the project shows how undergraduate research at UCF can reach communities far beyond campus by turning a student's lab work into safer drinking water for families who need it.</p>
+
+      <h3>Literature Review</h3>
+      <div class="refs">
+        <p>Biswas, Auindrila, et al. “Water Scarcity: A Global Hindrance to Sustainable Development and Agricultural Production – A Critical Review of the Impacts and Adaptation Strategies.” <i>Cambridge Prisms: Water</i>, vol. 3, 2025, article e4, <a href="https://doi.org/10.1017/wat.2024.16">https://doi.org/10.1017/wat.2024.16</a>.</p>
+        <p>Francis, Mark Rohit, et al. “Effectiveness of Membrane Filtration to Improve Drinking Water: A Quasi-Experimental Study from Rural Southern India.” <i>The American Journal of Tropical Medicine and Hygiene</i>, vol. 95, no. 5, 2016, pp. 1192–200, <a href="https://doi.org/10.4269/ajtmh.15-0675">https://doi.org/10.4269/ajtmh.15-0675</a>.</p>
+        <p>Hemmat Esfe, Mohammad, et al. “A Review of Published Documents in the Field of Drinking Water Purification in the Last Decade.” <i>Groundwater for Sustainable Development</i>, vol. 31, 2025, article 101543, <a href="https://doi.org/10.1016/j.gsd.2025.101543">https://doi.org/10.1016/j.gsd.2025.101543</a>.</p>
+        <p>Jones, Edward R., et al. “Current and Future Global Water Scarcity Intensifies When Accounting for Surface Water Quality.” <i>Nature Climate Change</i>, vol. 14, no. 6, 2024, pp. 629–35, <a href="https://doi.org/10.1038/s41558-024-02007-0">https://doi.org/10.1038/s41558-024-02007-0</a>.</p>
+        <p>Kumar, Eva, et al. “Defluoridation from Aqueous Solutions by Granular Ferric Hydroxide (GFH).” <i>Water Research</i>, vol. 43, no. 2, 2009, pp. 490–98, <a href="https://doi.org/10.1016/j.watres.2008.10.031">https://doi.org/10.1016/j.watres.2008.10.031</a>.</p>
+        <p>Razali, Mashitah Che, et al. “Existing Filtration Treatment on Drinking Water Process and Concerns Issues.” <i>Membranes</i>, vol. 13, no. 3, 2023, article 285, <a href="https://doi.org/10.3390/membranes13030285">https://doi.org/10.3390/membranes13030285</a>.</p>
+        <p>Tang, Yulin, et al. “Fluoride Adsorption onto Granular Ferric Hydroxide: Effects of Ionic Strength, pH, Surface Loading, and Major Co-Existing Anions.” <i>Journal of Hazardous Materials</i>, vol. 171, nos. 1–3, 2009, pp. 774–79, <a href="https://doi.org/10.1016/j.jhazmat.2009.06.079">https://doi.org/10.1016/j.jhazmat.2009.06.079</a>.</p>
+      </div>
+
+      <h3>Additional Sources Cited in This Proposal</h3>
+      <div class="refs">
+        <p>United States Environmental Protection Agency. “National Primary Drinking Water Regulations.” <i>EPA</i>, <a href="https://www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations">www.epa.gov/ground-water-and-drinking-water/national-primary-drinking-water-regulations</a>. Accessed 15 Nov. 2026.</p>
+        <p>World Health Organization and UNICEF. <i>Progress on Household Drinking Water, Sanitation and Hygiene 2000–2024: Special Focus on Inequalities</i>. WHO and UNICEF, 2025.</p>
+      </div>
+
+      <h3>Preliminary Work and Experience</h3>
+      <p>I founded Hydraright, a clean water initiative that operates under the fiscal sponsorship of AMDAR (Asociación Mutual Deportiva y Ayuda Recíproca) in Argentina. Through Hydraright, I designed a two-stage water filter in Autodesk Fusion that holds activated carbon and granular ferric hydroxide in a 3D-printed housing, at an estimated cost of $5.50 per filter. Our team has delivered filters to more than 15 families in Argentina and Trinidad and Tobago, raised over $2,000, and gained support from more than five partner organizations. I have also written research summaries on GFH, including its ability to adsorb arsenic and lead and to be regenerated and reused, and I have contacted GFH suppliers and nongovernmental organizations about pricing and partnerships. As a computer science major at UCF, I have programming experience that I will use to organize and analyze test data. Running Hydraright has also taught me how to manage a budget, coordinate a team across countries, and meet deadlines. This project adds the controlled laboratory testing that Hydraright's design still needs.</p>
+
+      <h3>IRB/IACUC Statement</h3>
+      <p>This project does not require IRB or IACUC approval. It involves only the design and laboratory testing of a water filter using environmental water samples. No human subjects will be surveyed or interviewed, and no animals will be used.</p>
+
+      <h3>Budget</h3>
+      <p>The total requested budget is $1,301.80, which is below the $1,500.00 maximum. All requested items are research supplies, materials, laboratory services, or research-related travel. No funds are requested for salaries, food, participant incentives, or conference travel. Estimated prices will be confirmed with vendors and Dr. Lee before purchase.</p>
+      <p class="tcap ni">Table 2<i>Itemized Budget and Justification</i></p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Item (Vendor)</th><th>Quantity × Unit Cost</th><th class="num">Total</th><th>Justification</th></tr></thead>
+        <tbody>
+          <tr><td>Certified heavy metal laboratory analysis (Certified environmental testing laboratory (estimate))</td><td>12 × $50.00</td><td class="num">$600.00</td><td>Measures arsenic, lead, cadmium, and mercury in untreated and filtered water at concentrations too low for field kits to detect accurately; required to compare results to EPA limits.</td></tr>
+          <tr><td>Granular ferric hydroxide (GFH), 1 kg (GFH supplier (quote requested))</td><td>5 × $44.00</td><td class="num">$220.00</td><td>Primary adsorbent for heavy metals; enough for three media ratios across all trials.</td></tr>
+          <tr><td>PLA 3D printer filament, 1.75 mm, 1 kg (ELEGOO)</td><td>5 × $15.00</td><td class="num">$75.00</td><td>Prints the three prototype housings plus reprints if a design leaks or fails.</td></tr>
+          <tr><td>Premium activated carbon (Marineland)</td><td>5 × $12.00</td><td class="num">$60.00</td><td>First filtration stage; removes organic compounds and improves clarity and taste.</td></tr>
+          <tr><td>Cotton balls (2,000 count) (McKesson)</td><td>1 × $30.00</td><td class="num">$30.00</td><td>Pre-filter layer that traps sediment and keeps media in place.</td></tr>
+          <tr><td>Water quality test kit (pH/TDS meter, turbidity tube, heavy metal test strips) (Laboratory supply vendor (estimate))</td><td>1 × $150.00</td><td class="num">$150.00</td><td>Screens every before-and-after sample on site and in the lab between certified tests.</td></tr>
+          <tr><td>Sample collection supplies (sterile bottles, nitrile gloves, cooler) (Laboratory supply vendor (estimate))</td><td>1 × $60.00</td><td class="num">$60.00</td><td>Keeps field samples clean and uncontaminated during collection and transport.</td></tr>
+          <tr><td>Mileage to sampling sites (Personal vehicle at $0.445/mile)</td><td>240 mi × $0.445</td><td class="num">$106.80</td><td>Six round trips of about 40 miles each to three Central Florida water sources (two visits per site).</td></tr>
+        </tbody>
+        <tfoot><tr><td>Total Requested</td><td></td><td class="num">$1,301.80</td><td></td></tr></tfoot>
+      </table></div>
+
+      <h3>Figures and Tables</h3>
+      <p style="margin:0">This proposal includes three embedded visuals: Figure 1 (conceptual framework) in Project Background and Significance, Table 1 (project timeline) in Research Methods, and Table 2 (itemized budget) in Budget.</p>
+    </article>
+  </div></div>
+</section>
+
+</main>
+
+<footer class="band foot dark">
+  <div class="wrap">
+    <p><strong>Jayden Edwards</strong> · Computer Science, University of Central Florida</p>
+    <p><a href="mailto:emailjayden@gmail.com">emailjayden@gmail.com</a> · <a href="https://www.linkedin.com/in/jayden-edwards-727a4b402">LinkedIn</a></p>
+  </div>
+</footer>
+
+<script>
+{
+  const views = [...document.querySelectorAll('.view')];
+  const names = views.map(v => v.dataset.view);
+  const links = [...document.querySelectorAll('nav a[data-to]')];
+  const labelTable = t => {
+    const heads = [...t.querySelectorAll('thead th')].map(th => th.textContent);
+    t.querySelectorAll('tbody tr, tfoot tr').forEach(tr => [...tr.cells].forEach((td, i) => { if (!td.dataset.l) td.dataset.l = heads[i] || ''; }));
+  };
+  document.querySelectorAll('table.stack').forEach(labelTable);
+  const show = focus => {
+    let h = location.hash.slice(1);
+    if (!names.includes(h)) h = 'about';
+    views.forEach(v => { v.hidden = v.dataset.view !== h; });
+    links.forEach(a => a.dataset.to === h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+    const v = views[names.indexOf(h)];
+    document.title = (v.dataset.title ? v.dataset.title + ' | ' : '') + 'Jayden Edwards Portfolio';
+    window.scrollTo(0, 0);
+    if (focus) { const t = v.querySelector('h1'); if (t) t.focus({ preventScroll: true }); }
+  };
+  document.querySelector('.skip').addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector('.view:not([hidden]) h1');
+    if (t) t.focus();
+  });
+  window.addEventListener('hashchange', () => show(true));
+  show(false);
+}
+</script>
+</body>
+</html>
